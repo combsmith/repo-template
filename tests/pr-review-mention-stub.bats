@@ -12,6 +12,10 @@
 # be edited in the caller (see the file's own "AGENTS — READ BEFORE EDITING"
 # banner and ci-standards.md → Reusable workflow versioning). This guard pins
 # those invariants so drift is caught in CI rather than in production run health.
+#
+# Byte-for-byte conformance with the canonical template is NOT checked here:
+# the org's template enforcement routine owns it (Don, 2026-12-01). This suite
+# pins only the invariants tested below.
 
 STUB="${BATS_TEST_DIRNAME}/../.github/workflows/pr-review-mention.yml"
 

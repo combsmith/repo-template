@@ -15,6 +15,10 @@
 # `agent-shield/stable` tier pin is drift (compliance check non-stub-agent-shield.yml).
 # This guard pins those invariants so drift is caught in CI rather than in
 # production run health.
+#
+# Byte-for-byte conformance with the canonical template is NOT checked here:
+# the org's template enforcement routine owns it (Don, 2026-12-01). This suite
+# pins only the invariants tested below.
 
 STUB="${BATS_TEST_DIRNAME}/../.github/workflows/agent-shield.yml"
 
@@ -44,8 +48,9 @@ STUB="${BATS_TEST_DIRNAME}/../.github/workflows/agent-shield.yml"
   fi
 }
 
-@test "both trigger events are present" {
+@test "push, pull_request and merge_group trigger events are present" {
   grep -qE '^  push:' "$STUB" || { echo "Missing push trigger"; return 1; }
+  grep -qE '^  merge_group:' "$STUB" || { echo "Missing merge_group trigger"; return 1; }
   grep -qE '^  pull_request:' "$STUB" || { echo "Missing pull_request trigger"; return 1; }
 }
 

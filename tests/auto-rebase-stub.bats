@@ -18,6 +18,10 @@
 # The reusable requires `secrets: inherit` so GITHUB_TOKEN and any org secrets
 # are forwarded automatically (S7635 suppressed with NOSONAR — first-party
 # trusted reusable).
+#
+# Byte-for-byte conformance with the canonical template is NOT checked here:
+# the org's template enforcement routine owns it (Don, 2026-12-01). This suite
+# pins only the invariants tested below.
 
 STUB="${BATS_TEST_DIRNAME}/../.github/workflows/auto-rebase.yml"
 

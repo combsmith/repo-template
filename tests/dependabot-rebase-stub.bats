@@ -15,6 +15,10 @@
 # than in production run health. NOTE: this guard cannot catch transient upstream
 # failures (e.g. an api.github.com/graphql 504 inside the reusable's merge step) —
 # those are hardened in the central reusable, not in this caller stub.
+#
+# Byte-for-byte conformance with the canonical template is NOT checked here:
+# the org's template enforcement routine owns it (Don, 2026-12-01). This suite
+# pins only the invariants tested below.
 
 STUB="${BATS_TEST_DIRNAME}/../.github/workflows/dependabot-rebase.yml"
 

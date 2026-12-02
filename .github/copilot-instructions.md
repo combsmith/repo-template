@@ -29,7 +29,7 @@ and are regenerated from there.
   dependabot.yml          # frontend stack by default — swapped during bootstrap
 standards/rulesets/
   pr-quality.json         # Codified copy of the org ruleset, guarded by tests/
-tests/*.bats              # Template-only guards: stub pin/trigger/permission invariants, ci.yml invariants,
+tests/*.bats              # Template-only guards: per-stub invariants, ci.yml invariants,
                           # gitignore baseline, ruleset drift. Removed in child repos.
 AGENTS.md                 # Org pointer + rules specific to this template
 BOOTSTRAP.md              # Customization runbook for repos created from this template
@@ -60,10 +60,11 @@ Never commit a real token.
 ## Testing Framework
 
 - `bats` regression guards in `tests/`, run by the `build-and-test` and `coverage`
-  jobs of `ci.yml`. They assert that each thin-caller stub keeps its channel
-  pin, triggers and permissions (byte-for-byte conformance with the canonical
-  template is checked by the org's template enforcement routine, not by bats),
-  that `ci.yml` keeps its retry/timeout/concurrency invariants, that the
+  jobs of `ci.yml`. For the stubs that have a `tests/*-stub.bats` suite they
+  assert the invariants that suite names (channel pin, triggers, permissions);
+  byte-for-byte conformance with the canonical template is checked by the
+  org's template enforcement routine, not by bats. They also assert that
+  `ci.yml` keeps its retry/timeout/concurrency invariants, that the
   `.gitignore` secrets baseline is unmodified, and that no workflow carries a
   `TODO`/`FIXME` (SonarCloud S1135).
 - No coverage threshold applies — there is no application code to cover.

@@ -45,9 +45,10 @@ bats suite that guards them.
 
 ## Rules specific to this template
 
-- **Stubs are byte-exact.** `tests/*-stub.bats` compare each thin-caller
-  workflow against an inline snapshot of the canonical template, trailing
-  newline included (the committed stubs have none). Never reformat them.
+- **Stubs are verbatim copies.** Never reformat them. Byte-for-byte
+  conformance with the canonical template is enforced by the org's template
+  enforcement routine; `tests/*-stub.bats` pin only each stub's channel,
+  trigger and permission invariants.
 - **`ci.yml` and `sonarcloud.yml` are intentionally ahead of the canonical
   templates** (retry/backoff, timeouts, `persist-credentials: false`). They are
   allowlisted in the template drift guard; keep their invariants in sync with

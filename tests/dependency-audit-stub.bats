@@ -14,6 +14,10 @@
 # NOTE: this guard cannot catch transient upstream failures (e.g. an advisory-DB
 # fetch hiccup inside the reusable's audit step) — those are hardened in the
 # central reusable, not in this caller stub.
+#
+# Byte-for-byte conformance with the canonical template is NOT checked here:
+# the org's template enforcement routine owns it (Don, 2026-12-01). This suite
+# pins only the invariants tested below.
 
 STUB="${BATS_TEST_DIRNAME}/../.github/workflows/dependency-audit.yml"
 
@@ -43,13 +47,16 @@ STUB="${BATS_TEST_DIRNAME}/../.github/workflows/dependency-audit.yml"
   fi
 }
 
-@test "both trigger events are present on the main branch" {
+@test "pull_request, push (main) and merge_group trigger events are present" {
   python3 - "$STUB" <<'PYEOF'
 import yaml, sys
 with open(sys.argv[1], encoding="utf-8") as f:
     wf = yaml.safe_load(f)
 # PyYAML (YAML 1.1) parses the bare key 'on' as boolean True
 on = wf.get(True) or wf.get('on') or {}
+if 'merge_group' not in on:
+    print("Missing trigger event: merge_group (required for merge-queue status checks)")
+    sys.exit(1)
 for event in ('pull_request', 'push'):
     if event not in on:
         print(f"Missing trigger event: {event}")
