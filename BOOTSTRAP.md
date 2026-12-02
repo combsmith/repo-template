@@ -89,7 +89,7 @@ by PR, and the compliance audit flags any hand edit as drift):
 
 | Path | Why |
 |---|---|
-| `tests/*.bats` | Regression guards for *this template's* stubs and its shell `ci.yml`. In a product repo they fail the moment `ci.yml` is customized, and the org compliance audit already guards the stubs. Delete them (step 8 names the one narrow exception for shell-script repos). If PR automation asks for the `ack-test-deletion` label, add it: these are not product tests. |
+| `tests/*.bats` | Regression guards for *this template's* shell `ci.yml`, `sonarcloud.yml` and baseline files. In a product repo they fail the moment `ci.yml` is customized, and the org compliance audit already guards the stubs. Delete them (step 8 names the one narrow exception for shell-script repos). If PR automation asks for the `ack-test-deletion` label, add it: these are not product tests. |
 | `standards/rulesets/pr-quality.json` | Codified copy used by the template's tests. The live ruleset is applied to the new repo by `bootstrap-new-repo.sh` (step 9). |
 | `BOOTSTRAP.md` | This runbook, deleted as the very last action after step 10. |
 
@@ -351,9 +351,9 @@ esac
 
 ## 8. Remove template-only files
 
-Every template Bats file other than `tests/ci-*.bats` (the `*-stub.bats`
-guards, `gitignore-baseline.bats`, `pr-quality-ruleset.bats`,
-`dependabot-github-actions-ecosystem.bats`, `pr-auto-review-concurrency.bats`)
+Every template Bats file other than `tests/ci-*.bats` (`sonarcloud-stub.bats`,
+`gitignore-baseline.bats`, `pr-quality-ruleset.bats`,
+`dependabot-github-actions-ecosystem.bats`)
 tests the template, not the project, and goes in every repo. Derive the set
 from the directory rather than naming files, so nothing is left behind:
 
