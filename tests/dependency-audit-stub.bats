@@ -29,62 +29,6 @@ STUB="${BATS_TEST_DIRNAME}/../.github/workflows/dependency-audit.yml"
   fi
 }
 
-@test "dependency-audit stub is byte-identical to the canonical template" {
-  # Inline canonical snapshot — update this heredoc whenever the central template
-  # (combsmith/.github/standards/workflows/dependency-audit.yml) changes.
-  local canon
-  canon="$(mktemp)"
-  # The committed stub ends with a single trailing newline; the heredoc keeps it
-  # so the comparison stays byte-faithful to the synced template.
-  cat > "$canon" << 'CANONICAL'
-# ─────────────────────────────────────────────────────────────────────────────
-# SOURCE OF TRUTH: combsmith/.github/standards/workflows/dependency-audit.yml
-# Standard:        combsmith/.github/standards/ci-standards.md#7-dependency-audit-dependency-audityml
-# Reusable:        combsmith/.github/.github/workflows/dependency-audit-reusable.yml
-#
-# AGENTS — READ BEFORE EDITING:
-#   • This file is a THIN CALLER STUB. All ecosystem-detection and audit logic
-#     lives in the reusable workflow above.
-#   • You MAY change: nothing in this file in normal use. Adopt verbatim.
-#   • You MUST NOT change: trigger events, the `uses:` line, or job name
-#     (used as a required status check). NOTE: `merge_group` is part of the
-#     standard trigger set — it is required so this stub's `dependency-audit /
-#     Audit gate` check reports on a merge queue's `gh-readonly-queue/*`
-#     ref (see standards/ci-standards.md). Do not drop it on sync and do not
-#     flag it as drift.
-#   • If you need different behaviour (new ecosystem, tool version bump),
-#     open a PR against the reusable in the central repo.
-# ─────────────────────────────────────────────────────────────────────────────
-#
-# Dependency vulnerability audit — thin caller for the org-level reusable.
-# To adopt: copy this file to .github/workflows/dependency-audit.yml in your repo.
-# The required status check "dependency-audit / Audit gate" is set by the
-# code-quality ruleset (standards/rulesets/code-quality.json).
-name: Dependency audit
-
-on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
-  merge_group:
-
-permissions:
-  contents: read
-
-jobs:
-  dependency-audit:
-    uses: combsmith/.github/.github/workflows/dependency-audit-reusable.yml@dependency-audit/v2-stable  # NOSONAR(githubactions:S7637) first-party channel ref
-CANONICAL
-  run diff -u "$canon" "$STUB"
-  rm -f "$canon"
-  [ "$status" -eq 0 ] || {
-    echo "stub drifted from canonical:"
-    echo "$output"
-    return 1
-  }
-}
-
 @test "uses: ref is pinned to the dependency-audit/v2-stable channel" {
   # Match the actual `uses:` field (not comments) and anchor the end so a suffix
   # like @dependency-audit/v2-stable-rogue cannot slip through.

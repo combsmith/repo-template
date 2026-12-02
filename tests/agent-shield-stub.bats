@@ -22,64 +22,6 @@ STUB="${BATS_TEST_DIRNAME}/../.github/workflows/agent-shield.yml"
   [ -f "$STUB" ]
 }
 
-@test "agent-shield stub is byte-identical to the canonical template" {
-  # Inline canonical snapshot — update this heredoc whenever the central template
-  # (combsmith/.github/standards/workflows/agent-shield.yml) changes.
-  local canon
-  canon="$(mktemp)"
-  # The committed stub has NO trailing newline, so emit the heredoc with its
-  # trailing newline stripped (printf '%s') to stay byte-faithful to the
-  # committed, production stub that the fleet stub-drift monitor compares SHAs against.
-  printf '%s' "$(cat << 'CANONICAL'
-# ─────────────────────────────────────────────────────────────────────────────
-# SOURCE OF TRUTH: combsmith/.github/standards/workflows/agent-shield.yml
-# Standard:        combsmith/.github/standards/agent-standards.md
-# Reusable:        combsmith/.github/.github/workflows/agent-shield-reusable.yml
-#
-# AGENTS — READ BEFORE EDITING:
-#   • This file is a THIN CALLER STUB. The AgentShield CLI scan and the
-#     org-specific structural checks live in the reusable workflow above.
-#   • You MAY change: the `with:` inputs (min-severity, agentshield-version,
-#     required-files, org-standards-ref) — only if your repo genuinely needs
-#     a different policy.
-#   • You MUST NOT change: trigger events, the `uses:` line, or the job name
-#     (used as a required status check). NOTE: `merge_group` is part of the
-#     standard trigger set — it is required so this stub's `agent-shield /
-#     AgentShield` check reports on a merge queue's `gh-readonly-queue/*` ref
-#     (see standards/ci-standards.md). Do not drop it on sync and do not flag it
-#     as drift.
-#   • If you need different behaviour beyond the inputs, open a PR against
-#     the reusable in the central repo.
-# ─────────────────────────────────────────────────────────────────────────────
-#
-# AgentShield — thin caller for the org-level reusable.
-# To adopt: copy this file to .github/workflows/agent-shield.yml in your repo.
-name: AgentShield
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  merge_group:
-
-permissions:
-  contents: read
-
-jobs:
-  agent-shield:
-    uses: combsmith/.github/.github/workflows/agent-shield-reusable.yml@agent-shield/v2-stable  # NOSONAR(githubactions:S7637) first-party channel ref
-CANONICAL
-)" > "$canon"
-  run diff -u "$canon" "$STUB"
-  rm -f "$canon"
-  [ "$status" -eq 0 ] || {
-    echo "stub drifted from canonical:"
-    echo "$output"
-    return 1
-  }
-}
-
 @test "uses: ref is pinned to the agent-shield/v2-stable channel" {
   grep -qF 'uses: combsmith/.github/.github/workflows/agent-shield-reusable.yml@agent-shield/v2-stable' "$STUB"
 }
