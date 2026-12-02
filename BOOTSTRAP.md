@@ -89,7 +89,7 @@ by PR, and the compliance audit flags any hand edit as drift):
 
 | Path | Why |
 |---|---|
-| `tests/*.bats` | Regression guards for *this template's* shell `ci.yml`, `sonarcloud.yml` and baseline files. In a product repo they fail the moment `ci.yml` is customized, and the org compliance audit already guards the stubs. Delete them (step 8 names the one narrow exception for shell-script repos). If PR automation asks for the `ack-test-deletion` label, add it: these are not product tests. |
+| `tests/*.bats` | Regression guards for *this template's* shell `ci.yml` and `sonarcloud.yml`, its `.gitignore` baseline, its codified `pr-quality` ruleset copy and its Dependabot `github-actions` entry. In a product repo they fail the moment `ci.yml` is customized, and the org compliance audit already guards the stubs. Delete them (step 8 names the one narrow exception for shell-script repos). If PR automation asks for the `ack-test-deletion` label, add it: these are not product tests. |
 | `standards/rulesets/pr-quality.json` | Codified copy used by the template's tests. The live ruleset is applied to the new repo by `bootstrap-new-repo.sh` (step 9). |
 | `BOOTSTRAP.md` | This runbook, deleted as the very last action after step 10. |
 

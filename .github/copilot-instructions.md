@@ -64,7 +64,7 @@ Never commit a real token.
   retry/timeout/concurrency invariants, that the `.gitignore` secrets baseline
   is unmodified, that the codified ruleset and the Dependabot `github-actions`
   entry are intact, and that `sonarcloud.yml` carries no `TODO`/`FIXME`
-  (SonarCloud S1135). Workflow stubs have no bats suites: their conformance with
+  (SonarCloud S1135). The thin-caller stubs have no bats suites: their conformance with
   the canonical template (pin, triggers, permissions, content) is checked by the
   org's template enforcement routine.
 - No coverage threshold applies — there is no application code to cover.

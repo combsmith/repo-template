@@ -47,8 +47,8 @@ bats suite that guards them.
 
 - **Stubs are verbatim copies.** Never reformat them. Conformance with the
   canonical template (channel pin, triggers, permissions, byte-for-byte content)
-  is enforced by the org's template enforcement routine, not by bats; there are
-  no per-stub suites under `tests/`.
+  is enforced by the org's template enforcement routine, not by bats; the
+  thin-caller stubs have no suites under `tests/`.
 - **`ci.yml` and `sonarcloud.yml` are intentionally ahead of the canonical
   templates** (retry/backoff, timeouts, `persist-credentials: false`). They are
   allowlisted in the template drift guard; keep their invariants in sync with
