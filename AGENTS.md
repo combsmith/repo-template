@@ -45,14 +45,15 @@ bats suite that guards them.
 
 ## Rules specific to this template
 
-- **Stubs are byte-exact.** `tests/*-stub.bats` compare each thin-caller
-  workflow against an inline snapshot of the canonical template, trailing
-  newline included (the committed stubs have none). Never reformat them.
+- **Stubs are verbatim copies.** Never reformat them. Conformance with the
+  canonical template (channel pin, triggers, permissions, byte-for-byte content)
+  is enforced by the org's template enforcement routine, not by bats; the
+  thin-caller stubs have no suites under `tests/`.
 - **`ci.yml` and `sonarcloud.yml` are intentionally ahead of the canonical
   templates** (retry/backoff, timeouts, `persist-credentials: false`). They are
   allowlisted in the template drift guard; keep their invariants in sync with
   `tests/ci-*.bats` and `tests/sonarcloud-stub.bats`.
-- **No `TODO`/`FIXME` in workflow files.** SonarCloud rule S1135 is enforced by
-  the stub tests. Reword to `Customize:`.
+- **No `TODO`/`FIXME` in workflow files.** SonarCloud rule S1135 flags them
+  (`tests/sonarcloud-stub.bats` guards `sonarcloud.yml`). Reword to `Customize:`.
 - **Deleting a file under `tests/`** may be gated by PR automation on the
   `ack-test-deletion` label (created by the org bootstrap). Add it if asked.
