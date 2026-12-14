@@ -10,22 +10,23 @@
 ROOT="${BATS_TEST_DIRNAME}/.."
 
 @test "CLAUDE.md is exactly '@AGENTS.md' with one trailing newline" {
-  cmp -s "$ROOT/CLAUDE.md" <(printf '@AGENTS.md\n')
+  [ -f "$ROOT/CLAUDE.md" ]
+  printf '@AGENTS.md\n' | cmp -s "$ROOT/CLAUDE.md" -
 }
 
 @test "GEMINI.md is exactly '@AGENTS.md' with one trailing newline" {
   [ -f "$ROOT/GEMINI.md" ]
-  cmp -s "$ROOT/GEMINI.md" <(printf '@AGENTS.md\n')
+  printf '@AGENTS.md\n' | cmp -s "$ROOT/GEMINI.md" -
 }
 
 @test "copilot-instructions.md is the short AGENTS.md pointer (under 2 KB)" {
   f="$ROOT/.github/copilot-instructions.md"
   [ -f "$f" ]
-  [ "$(wc -c < "$f")" -lt 2048 ]
+  [ $(wc -c < "$f") -lt 2048 ]
   grep -qF '[`AGENTS.md`](../AGENTS.md)' "$f"
   grep -qF 'Do not add rules to this file.' "$f"
 }
 
 @test "AGENTS.md stays under 16 KB" {
-  [ "$(wc -c < "$ROOT/AGENTS.md")" -lt 16384 ]
+  [ $(wc -c < "$ROOT/AGENTS.md") -lt 16384 ]
 }
