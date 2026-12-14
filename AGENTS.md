@@ -57,7 +57,7 @@ sonar-project.properties  # SonarCloud sources/exclusions (key is derived by son
   shell scripts ship today, so a bare `shellcheck *.sh` fails on the unmatched
   glob; CI uses `shopt -s nullglob` for the same reason)
 - Typecheck: n/a
-- Workflow YAML validation: push a branch and let CI run, or use `act` locally.
+- Workflow YAML validation: open a pull request targeting main to trigger CI validation, or use `act` locally.
 
 ## Required Environment Variables
 

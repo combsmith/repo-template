@@ -68,7 +68,7 @@ by PR, and the compliance audit flags any hand edit as drift):
 |---|---|
 | `.github/workflows/add-to-project.yml`, `agent-shield.yml`, `auto-rebase.yml`, `dependabot-automerge.yml`, `dependabot-rebase.yml`, `dependency-audit.yml`, `dev-lead.yml`, `initiative-driver.yml`, `persona-mention.yml`, `pr-auto-review.yml`, `pr-review-mention.yml` | Thin caller stubs. Behaviour lives in the org reusables; the `uses:` pin is moved centrally. `agent-shield.yml` is additionally a security boundary agents must never modify. |
 | `.github/CODEOWNERS` | `* @combsmith/org-leads` must stay the first owner on every line. Add path lines only *after* it. |
-| `CLAUDE.md`, `LICENSE` | Org pointer and license (`SECURITY.md` is inherited org-wide from `combsmith/.github`). |
+| `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `LICENSE` | Org pointers and license (`SECURITY.md` is inherited org-wide from `combsmith/.github`). |
 | `.gitignore` — the block between `>>> BEGIN combsmith secrets baseline` and `<<< END` | Hash-checked by the compliance audit. Edit only **below** the END marker. |
 | `.gitleaks.toml` | Keep the file; you may only **append** allowlist paths under `[allowlist]`. |
 | `.github/workflows/sonarcloud.yml` | Keep as shipped; the `SonarCloud` job name is a required check, and it derives `sonar.projectKey` / `sonar.organization` from the repo (`<owner>_<name>` / `<owner>`), so no per-repo key is needed. |
@@ -269,12 +269,10 @@ the lines themselves.
    architecture, `## Local Development Commands`, `## Required Environment
    Variables`, testing approach and coverage threshold, code style. The two
    `##` headings named here are mandatory per the org `AGENTS.md`.
-3. **`.github/copilot-instructions.md`** — rewrite for this repo following the
-   required sections in
-   [`copilot-instructions-standard.md`](https://github.com/combsmith/.github/blob/main/standards/copilot-instructions-standard.md)
-   (About, Tech Stack, Project Structure, Local Dev Commands, Required
-   Environment Variables, Testing Framework, Repo-Specific Overrides, Org
-   Standards). Keep it to about two pages.
+3. **`.github/copilot-instructions.md`** — preserve the canonical pointer to
+   `AGENTS.md`. Do not customize this file; it is kept verbatim to route all
+   agent instructions through `AGENTS.md`. Repository-specific guidance belongs
+   in `AGENTS.md` sections, not in this file.
 4. **`.github/instructions/`** — for each language in `STACK`, copy the
    canonical path-scoped file and list it under `## Org Standards` in
    `copilot-instructions.md`. The language list follows from `STACK`; add
