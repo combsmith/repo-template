@@ -82,7 +82,7 @@ by PR, and the compliance audit flags any hand edit as drift):
 | `.github/workflows/copilot-setup-steps.yml` | 4 |
 | `.github/workflows/feature-ideation.yml` | 5 |
 | `sonar-project.properties` | 6 (only if `sonar.sources` / `sonar.tests` need narrowing) |
-| `README.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.github/instructions/` | 7 |
+| `README.md`, `AGENTS.md`, `.github/instructions/` | 7 |
 | `.gitignore` (below the END marker), `.worktreeinclude` | 7 |
 
 **Delete** (template-only; they exist to test the template repo itself):
@@ -408,7 +408,7 @@ because the CodeQL and check-suite-preference reads return 404 otherwise.
 - [ ] `ci.yml` runs the stack's lint / format / typecheck / tests / coverage; jobs `build-and-test`, `Secret scan (gitleaks)`, `coverage` still exist; workflow is still named `CI`.
 - [ ] `copilot-setup-steps.yml` has exactly the stack block(s) enabled.
 - [ ] `feature-ideation.yml` carries a real `project_context`.
-- [ ] `README.md`, `AGENTS.md`, `copilot-instructions.md` describe this repo; language instruction files copied; `copilot-instructions.md` unchanged.
+- [ ] `README.md` and `AGENTS.md` describe this repo; language instruction files copied; `.github/copilot-instructions.md` unchanged (verbatim pointer).
 - [ ] `tests/*.bats` and `standards/` removed (step 8 exception aside).
 - [ ] No stub listed under *Keep verbatim* has a diff.
 - [ ] The bootstrap PR is green on `build-and-test`, `Secret scan (gitleaks)`, `coverage`, `SonarCloud`, `CodeQL`, `agent-shield / AgentShield`, `dependency-audit / Detect ecosystems`, and on the stack's own audit job (`dependency-audit / pip-audit`, `npm audit`, `govulncheck` or `cargo audit`). `dev-lead / *` jobs showing *cancelled* is normal: a burst of review events collapses them onto the newest run.

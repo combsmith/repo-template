@@ -57,7 +57,7 @@ sonar-project.properties  # SonarCloud sources/exclusions (key is derived by son
   shell scripts ship today, so a bare `shellcheck *.sh` fails on the unmatched
   glob; CI uses `shopt -s nullglob` for the same reason)
 - Typecheck: n/a
-- Workflow YAML validation: open a pull request targeting main to trigger CI validation, or use `act` locally.
+- Workflow YAML validation: no PR check parses every file in `.github/workflows/`. Workflows that run on pull requests (e.g. `ci.yml`) are exercised by their own PR runs, and the bats suites parse only the files they name (`sonarcloud.yml`, `dependabot.yml`). Validate any other edited workflow locally, e.g. `yq '.' .github/workflows/<file>.yml`, or run it with `act`.
 
 ## Required Environment Variables
 
