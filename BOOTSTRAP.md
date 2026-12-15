@@ -274,8 +274,9 @@ the lines themselves.
    agent instructions through `AGENTS.md`. Repository-specific guidance belongs
    in `AGENTS.md` sections, not in this file.
 4. **`.github/instructions/`** — for each language in `STACK`, copy the
-   canonical path-scoped file and list it under `## Org Standards` in
-   `copilot-instructions.md`. The language list follows from `STACK`; add
+   canonical path-scoped file. Do not list it in `copilot-instructions.md`:
+   the pointer already says these files apply by their `applyTo` glob. If you
+   want them listed, list them in `AGENTS.md`. The language list follows from `STACK`; add
    `shell` whenever the repo has shell scripts of its own, whatever the stack,
    and `python` for a `fullstack` repo that has Python code (the same repos
    that add the `pip` Dependabot block in step 2). The canonical repo has no
@@ -407,7 +408,7 @@ because the CodeQL and check-suite-preference reads return 404 otherwise.
 - [ ] `ci.yml` runs the stack's lint / format / typecheck / tests / coverage; jobs `build-and-test`, `Secret scan (gitleaks)`, `coverage` still exist; workflow is still named `CI`.
 - [ ] `copilot-setup-steps.yml` has exactly the stack block(s) enabled.
 - [ ] `feature-ideation.yml` carries a real `project_context`.
-- [ ] `README.md`, `AGENTS.md`, `copilot-instructions.md` describe this repo; language instruction files copied and listed.
+- [ ] `README.md`, `AGENTS.md`, `copilot-instructions.md` describe this repo; language instruction files copied; `copilot-instructions.md` unchanged.
 - [ ] `tests/*.bats` and `standards/` removed (step 8 exception aside).
 - [ ] No stub listed under *Keep verbatim* has a diff.
 - [ ] The bootstrap PR is green on `build-and-test`, `Secret scan (gitleaks)`, `coverage`, `SonarCloud`, `CodeQL`, `agent-shield / AgentShield`, `dependency-audit / Detect ecosystems`, and on the stack's own audit job (`dependency-audit / pip-audit`, `npm audit`, `govulncheck` or `cargo audit`). `dev-lead / *` jobs showing *cancelled* is normal: a burst of review events collapses them onto the newest run.
