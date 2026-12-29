@@ -27,9 +27,8 @@ verification checks, and the short list of org-admin steps a human finishes.
 The workflow stubs and baseline files here are a distribution artifact of the org
 standards in [`combsmith/.github`](https://github.com/combsmith/.github)
 (`standards/`) and are regenerated from it — edit the standards, not this copy.
-`tests/` holds bats guards for the template's own `ci.yml` and `sonarcloud.yml`,
-its `.gitignore` baseline, ruleset copy and Dependabot config; stub conformance
-is enforced centrally. They are template-only and are removed during bootstrap.
+`tests/` holds the bats guards that keep this template byte-aligned with those
+standards; they are template-only and are removed during bootstrap.
 
 ---
 
